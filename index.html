@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="The official website of NYAXLOR. A personal space for profile, work, interests and updates.">
+  <meta name="author" content="NYAXLOR">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://nyaxlor.github.io/">
+  <link rel="icon" type="image/webp" href="assets/nyaxlor-logo.webp">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NYAXLOR — Official Website">
+  <meta property="og:description" content="The official website of NYAXLOR.">
+  <meta property="og:url" content="https://nyaxlor.github.io/">
+  <meta property="og:image" content="https://nyaxlor.github.io/assets/nyaxlor-logo.webp">
+  <title>NYAXLOR — Official Website</title>
+
+  <style>
+    :root {
+      --navy: #0b1c3a;
+      --navy-2: #142c54;
+      --blue: #1268ed;
+      --blue-2: #2d83ff;
+      --ink: #14213a;
+      --muted: #66748a;
+      --line: #dce4ef;
+      --paper: #f5f7fb;
+      --white: #fff;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+    .topline { height: 4px; background: linear-gradient(90deg, var(--navy), var(--blue), #67a8ff); }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(245,247,251,.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(220,228,239,.85);
+    }
+    .nav { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 800; letter-spacing: .19em; color: var(--navy); }
+    .brand img { width: 43px; height: 43px; object-fit: contain; }
+    .links { display: flex; align-items: center; gap: 34px; color: #53627a; font-size: 13px; font-weight: 600; }
+    .links a { transition: color .2s ease; }
+    .links a:hover { color: var(--blue); }
+    .nav-cta { padding: 11px 17px; border: 1px solid #c9d7eb; border-radius: 5px; color: var(--navy); }
+    .hero { padding: 94px 0 88px; }
+    .hero-grid { display: grid; grid-template-columns: 1.12fr .88fr; align-items: center; gap: 58px; }
+    .eyebrow { display: flex; align-items: center; gap: 11px; color: var(--blue); font-size: 11px; font-weight: 800; letter-spacing: .19em; text-transform: uppercase; }
+    .eyebrow:before { content: ""; display: inline-block; width: 27px; height: 2px; background: var(--blue); }
+    h1 { margin: 23px 0 20px; color: var(--navy); font-size: clamp(52px, 7vw, 88px); line-height: .99; letter-spacing: -.065em; font-weight: 760; }
+    h1 span { color: var(--blue); }
+    .lead { max-width: 570px; margin: 0; color: var(--muted); font-size: 17px; line-height: 1.85; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; margin-top: 34px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 21px; border-radius: 5px; font-size: 13px; font-weight: 750; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .primary { color: white; background: var(--blue); box-shadow: 0 9px 22px rgba(18,104,237,.18); }
+    .primary:hover { background: #075bd8; box-shadow: 0 12px 26px rgba(18,104,237,.24); }
+    .secondary { color: var(--navy); border: 1px solid #cbd7e7; background: rgba(255,255,255,.65); }
+    .mark-panel {
+      min-height: 390px; display: grid; place-items: center; position: relative; overflow: hidden;
+      border: 1px solid #dce5f1; border-radius: 8px;
+      background: linear-gradient(145deg, #fff 0%, #edf3fb 100%);
+      box-shadow: 0 24px 70px rgba(18,43,83,.08);
+    }
+    .mark-panel:before, .mark-panel:after { content: ""; position: absolute; border: 1px solid rgba(18,104,237,.12); border-radius: 50%; }
+    .mark-panel:before { width: 340px; height: 340px; }
+    .mark-panel:after { width: 430px; height: 430px; }
+    .mark-panel img { position: relative; z-index: 1; width: min(76%, 360px); height: auto; object-fit: contain; filter: drop-shadow(0 16px 22px rgba(8,28,65,.12)); }
+    .panel-caption { position: absolute; z-index: 2; bottom: 22px; left: 25px; right: 25px; display: flex; justify-content: space-between; color: #77869b; font-size: 10px; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+    .band { background: var(--navy); color: white; }
+    .band-inner { min-height: 104px; display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+    .band strong { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+    .band span { color: #b7c7df; font-size: 13px; }
+    section.content { padding: 94px 0; border-bottom: 1px solid var(--line); }
+    .section-head { display: grid; grid-template-columns: .55fr 1.45fr; gap: 40px; align-items: start; }
+    .section-index { color: var(--blue); font-size: 11px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; padding-top: 13px; }
+    h2 { margin: 0 0 18px; color: var(--navy); font-size: clamp(32px, 4vw, 48px); line-height: 1.12; letter-spacing: -.045em; }
+    .section-copy { max-width: 690px; color: var(--muted); font-size: 16px; line-height: 1.9; margin: 0; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 42px; }
+    .card { min-height: 190px; padding: 27px; background: white; border: 1px solid var(--line); border-radius: 6px; }
+    .card-no { color: var(--blue); font-size: 11px; font-weight: 800; letter-spacing: .15em; }
+    .card h3 { margin: 26px 0 8px; color: var(--navy); font-size: 18px; letter-spacing: -.02em; }
+    .card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .contact-box { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 34px 38px; background: white; border: 1px solid var(--line); border-left: 3px solid var(--blue); border-radius: 5px; margin-top: 34px; }
+    .contact-box p { margin: 0; color: var(--muted); font-size: 14px; }
+    footer { padding: 28px 0; background: #eef2f8; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; color: #718097; font-size: 11px; }
+    .footer-brand { color: var(--navy); font-weight: 850; letter-spacing: .16em; }
+    @media (max-width: 800px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 42px; }
+      .mark-panel { min-height: 310px; }
+      .section-head { grid-template-columns: 1fr; gap: 14px; }
+      .cards { grid-template-columns: 1fr; }
+      .band-inner { padding: 24px 0; align-items: flex-start; flex-direction: column; justify-content: center; gap: 7px; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(var(--max), calc(100% - 32px)); }
+      .nav { min-height: 70px; }
+      .brand { font-size: 15px; gap: 8px; }
+      .brand img { width: 35px; height: 35px; }
+      .links { gap: 13px; font-size: 11px; }
+      .links .nav-cta { display: none; }
+      .hero { padding: 70px 0 65px; }
+      .lead { font-size: 15px; }
+      section.content { padding: 68px 0; }
+      .contact-box { align-items: flex-start; flex-direction: column; padding: 26px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="NYAXLOR home">
+        <img src="assets/nyaxlor-logo.webp" alt="NYAXLOR symbol">
+        <span>NYAXLOR</span>
+      </a>
+      <nav class="links" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#interests">Interests</a>
+        <a href="#contact" class="nav-cta">Get in touch</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Official personal website</div>
+          <h1>NYAXLOR<span>.</span></h1>
+          <p class="lead">
+            A considered space for my identity, work and ideas.
+            This is the official online home of NYAXLOR — a place
+            to share what I do, what I care about and what I create.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="#about">Discover NYAXLOR <span aria-hidden="true">&nbsp;↗</span></a>
+            <a class="button secondary" href="#interests">Explore the site</a>
+          </div>
+        </div>
+        <div class="mark-panel" aria-label="NYAXLOR brand mark">
+          <img src="assets/nyaxlor-logo.webp" alt="Original NYAXLOR geometric blue symbol">
+          <div class="panel-caption"><span>NYAXLOR identity</span><span>Est. 2026</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="band">
+      <div class="wrap band-inner">
+        <strong>One name. One official home.</strong>
+        <span>Independent identity · Personal perspective · Ongoing journey</span>
+      </div>
+    </div>
+
+    <section class="content" id="about">
+      <div class="wrap section-head">
+        <div class="section-index">01 / About</div>
+        <div>
+          <h2>The person behind the name.</h2>
+          <p class="section-copy">
+            NYAXLOR is my personal identity on the web. This page will grow
+            with a more complete introduction, background and the experiences
+            that have shaped my journey. The details here will be added
+            deliberately and kept true to who I am.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="content" id="interests">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-index">02 / Focus</div>
+          <div>
+            <h2>Areas of interest.</h2>
+            <p class="section-copy">
+              A place to highlight the subjects, projects and pursuits that
+              matter to me. This section can become a portfolio as my work
+              and interests take shape.
+            </p>
+          </div>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="card-no">01</div>
+            <h3>Projects</h3>
+            <p>Selected work, experiments and things I build.</p>
+          </article>
+          <article class="card">
+            <div class="card-no">02</div>
+            <h3>Interests</h3>
+            <p>Topics, ideas and disciplines I enjoy exploring.</p>
+          </article>
+          <article class="card">
+            <div class="card-no">03</div>
+            <h3>Updates</h3>
+            <p>Milestones and new work worth sharing.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content" id="contact">
+      <div class="wrap section-head">
+        <div class="section-index">03 / Contact</div>
+        <div>
+          <h2>Start a conversation.</h2>
+          <p class="section-copy">
+            For professional enquiries or a meaningful connection,
+            check back here as my public contact details are added.
+          </p>
+          <div class="contact-box">
+            <p>Public contact information will be published here when ready.</p>
+            <span class="eyebrow">NYAXLOR / Official</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span class="footer-brand">NYAXLOR</span>
+      <span>© 2026 NYAXLOR. All rights reserved.</span>
+      <span>Official personal website</span>
+    </div>
+  </footer>
+</body>
+</html>
